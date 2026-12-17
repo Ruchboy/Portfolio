@@ -281,11 +281,14 @@ a {
 
 .hero-visual {
     min-width: 0;
+    width: 100%;
+    max-width: 430px;
+    justify-self: end;
 }
 
 .portrait-card {
     position: relative;
-    height: 540px;
+    aspect-ratio: 3 / 4;
     border: 1px solid rgba(255, 255, 255, 0.65);
     border-radius: 38px;
     background: linear-gradient(145deg, #dfd8ff 0%, #b9a9f2 100%);
@@ -318,10 +321,10 @@ a {
 .portrait-card img {
     position: absolute;
     right: 0;
-    bottom: -5px;
+    bottom: 0;
     width: 100%;
-    height: 92%;
-    object-fit: cover;
+    height: 100%;
+    object-fit: contain;
     object-position: center bottom;
 }
 
@@ -794,11 +797,8 @@ a {
     gap: 22px;
 }
 
-.project-large {
-    grid-column: 1 / -1;
-}
-
 .project-card {
+    display: block;
     border: 1px solid var(--line);
     border-radius: 24px;
     background: var(--cream);
@@ -812,9 +812,20 @@ a {
     transform: translateY(-5px);
 }
 
+.project-card:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 4px;
+}
+
+.project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
 .project-card:hover .preview-window,
 .project-card:hover .phone-frame,
-.project-card:hover .store-card {
+.project-card:hover .store-card,
+.project-card:hover .hotel-browser,
+.project-card:hover .dance-stage {
     transform: translateY(-8px) scale(1.025) rotate(-1deg);
 }
 
@@ -831,10 +842,6 @@ a {
     overflow: hidden;
 }
 
-.project-large .project-preview {
-    height: 390px;
-}
-
 .preview-one {
     background: linear-gradient(135deg, #5d48c7, #a79ae9);
 }
@@ -845,6 +852,195 @@ a {
 
 .preview-three {
     background: linear-gradient(135deg, #b9d7ce, #6ea997);
+}
+
+.preview-hotel {
+    background: linear-gradient(135deg, #dceaf0, #9bbcca);
+}
+
+.preview-dance {
+    background: linear-gradient(135deg, #ded9cf, #ada496);
+}
+
+.dance-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(84%, 540px);
+    min-height: 78%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    border-radius: 14px;
+    background: #171717;
+    box-shadow: 0 25px 45px rgba(23, 23, 23, 0.2);
+    transition: transform 0.45s cubic-bezier(.2,.75,.25,1);
+}
+
+.dance-stage::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -110px;
+    right: -70px;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.035);
+}
+
+.dance-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.dance-brand > span {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    color: #171717;
+    border-radius: 8px;
+    background: #e8c889;
+    font-weight: 800;
+}
+
+.dance-brand strong {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.dance-brand small {
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 8px;
+    letter-spacing: 0.7px;
+}
+
+.dance-stage-copy {
+    display: grid;
+    gap: 8px;
+}
+
+.dance-stage-copy > span {
+    color: #e8c889;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.dance-stage-copy strong {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1.1;
+}
+
+.dance-stage-copy > small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 10px;
+}
+
+.hotel-browser {
+    width: min(84%, 440px);
+    min-height: 78%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 25px 45px rgba(8, 40, 75, 0.18);
+    transition: transform 0.45s cubic-bezier(.2,.75,.25,1);
+}
+
+.hotel-preview-nav {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #08284b;
+    font-size: 12px;
+}
+
+.hotel-preview-mark {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    border-radius: 7px;
+    background: #08284b;
+}
+
+.hotel-preview-nav > span:last-child {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.hotel-preview-heading {
+    margin: 18px 0;
+    display: grid;
+    gap: 7px;
+}
+
+.hotel-preview-heading > span {
+    color: #a87540;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hotel-preview-heading strong {
+    max-width: 270px;
+    color: #08284b;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(18px, 2.4vw, 25px);
+    line-height: 1.15;
+}
+
+.hotel-preview-search {
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #e8ebee;
+    border-radius: 9px;
+}
+
+.hotel-preview-search span {
+    display: grid;
+    gap: 3px;
+}
+
+.hotel-preview-search small {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.hotel-preview-search strong {
+    color: #08284b;
+    font-size: 11px;
+}
+
+.hotel-preview-search > i {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    border-radius: 7px;
+    background: #08284b;
+    font-size: 12px;
 }
 
 .preview-window {
@@ -1276,7 +1472,7 @@ footer p {
     }
 
     .hero-visual {
-        max-width: 620px;
+        max-width: 460px;
         width: 100%;
         margin: auto;
     }
@@ -1326,7 +1522,6 @@ footer p {
     }
 
     .portrait-card {
-        height: 420px;
         border-radius: 28px;
     }
 
@@ -1391,13 +1586,24 @@ footer p {
         gap: 24px;
     }
 
-    .project-large {
-        grid-column: auto;
-    }
-
-    .project-large .project-preview,
     .project-preview {
         height: 260px;
+    }
+
+    .hotel-browser {
+        padding: 16px;
+    }
+
+    .hotel-preview-nav > span:last-child {
+        display: none;
+    }
+
+    .dance-stage {
+        padding: 16px;
+    }
+
+    .dance-brand small {
+        font-size: 7px;
     }
 
     .preview-window {
